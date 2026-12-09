@@ -1,0 +1,6 @@
+{
+  "name": "Inventory & Manufacturing ERP System",
+  "description": "Production-ready Inventory & Manufacturing Management ERP Software with Google Sheets database sync, BOM engineering, production orders, and BDT financial analytics.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -20,6 +20,7 @@ export type NavigationTab =
   | 'bom'
   | 'production'
   | 'transactions'
+  | 'advances'
   | 'sheets_sync'
   | 'admin_panel';
 
@@ -237,6 +238,7 @@ export interface PaymentStepRecord {
 export interface StockTransaction {
   id: string;
   refNumber: string;
+  invoiceNumber?: string;
   billPrefix?: SalesBillPrefix;
   date: string;
   type: TransactionType;
@@ -252,6 +254,9 @@ export interface StockTransaction {
   totalCommissionAmount?: number;
   adjustmentAmount?: number;
   adjustmentReason?: string;
+  carRentAmount?: number;
+  carRentBillsCount?: number;
+  carRentAdjustmentNote?: string;
   totalAmount: number;
   counterparty: string;
   dealerAddress?: string;
@@ -275,6 +280,29 @@ export interface ExpenseRecord {
   amount: number;
   paymentMethod: string;
   status: 'Paid' | 'Pending';
+}
+
+export interface AdvanceTransactionStep {
+  id: string;
+  date: string;
+  type: 'Advance Given' | 'Withdrawal / Refund' | 'Additional Advance';
+  amount: number;
+  paymentMethod: string;
+  note?: string;
+}
+
+export interface AdvanceRecord {
+  id: string;
+  refNumber: string;
+  date: string;
+  partyName: string;
+  partyType: 'Factory' | 'Supplier' | 'Staff' | 'Marketing';
+  totalAdvanced: number;
+  totalWithdrawnOrRefunded: number;
+  netAdvanceBalance: number;
+  status: 'Active' | 'Settled' | 'Partially Refunded';
+  history: AdvanceTransactionStep[];
+  notes: string;
 }
 
 export interface CustomLowStockAlert {
@@ -305,6 +333,7 @@ export interface ERPState {
   productionOrders: ProductionOrder[];
   transactions: StockTransaction[];
   expenses: ExpenseRecord[];
+  advances?: AdvanceRecord[];
   customLowStockAlerts?: CustomLowStockAlert[];
   productCategories: Record<string, string[]>;
   rawMaterialCategories: string[];

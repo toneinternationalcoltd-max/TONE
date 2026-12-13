@@ -139,6 +139,7 @@ export const DEFAULT_SYSTEM_SETTINGS: SystemSettings = {
       bom: true,
       production: true,
       transactions: true,
+      advances: true,
       sheets_sync: true,
     },
   },

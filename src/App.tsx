@@ -192,6 +192,9 @@ export default function App() {
   const [isAutoSavingSettings, setIsAutoSavingSettings] = useState(false);
 
   const [activeTab, setActiveTab] = useState<NavigationTab>('dashboard');
+  const [adminSection, setAdminSection] = useState<
+    'general' | 'marketing' | 'theme' | 'glass' | 'navigation' | 'dashboard' | 'display' | 'security' | 'backup'
+  >('general');
   const [lang, setLang] = useState<Language>(() => {
     try {
       const saved = localStorage.getItem('erp_mfg_lang_v1');
@@ -1635,7 +1638,10 @@ export default function App() {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setActiveTab(item.id)}
+                  onClick={() => {
+                    if (item.id === 'admin_panel') setAdminSection('general');
+                    setActiveTab(item.id);
+                  }}
                   className={`liquid-drop-nav flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs font-semibold whitespace-nowrap ${
                     active
                       ? 'liquid-drop-primary text-white'
@@ -1698,6 +1704,7 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => {
+                    if (item.id === 'admin_panel') setAdminSection('general');
                     setActiveTab(item.id);
                     setMobileMenuOpen(false);
                   }}
@@ -2010,7 +2017,12 @@ export default function App() {
                 onDeleteSale={deleteTransaction}
                 onSettleSale={settleTransaction}
                 onOpenMarketingSettings={
-                  role === 'Admin' ? () => setActiveTab('admin_panel') : undefined
+                  role === 'Admin'
+                    ? () => {
+                        setAdminSection('marketing');
+                        setActiveTab('admin_panel');
+                      }
+                    : undefined
                 }
               />
             )}
@@ -2103,6 +2115,7 @@ export default function App() {
                 }}
                 onLogout={() => void handleLockToViewMode()}
                 onSyncAllDatabases={handleSyncAllDatabases}
+                initialSection={adminSection}
                 onRestoreBackupData={(companies, restoredSettings) => {
                   if (restoredSettings) {
                     const merged = mergeSystemSettings(restoredSettings);

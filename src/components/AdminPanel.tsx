@@ -93,6 +93,7 @@ interface AdminPanelProps {
   onResetActiveCompany: () => void;
   onClearActiveCompany: () => void;
   onNotify: (message: string, kind?: 'success' | 'error') => void;
+  initialSection?: AdminSection;
 }
 
 const SECTIONS: Array<{ id: AdminSection; label: string; icon: React.ReactNode }> = [
@@ -128,8 +129,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   onResetActiveCompany,
   onClearActiveCompany,
   onNotify,
+  initialSection,
 }) => {
-  const [section, setSection] = useState<AdminSection>('general');
+  const [section, setSection] = useState<AdminSection>(initialSection || 'general');
   const [saving, setSaving] = useState(false);
   const [confirmResetModal, setConfirmResetModal] = useState(false);
   const [confirmCompanyReset, setConfirmCompanyReset] = useState<'reset' | 'clear' | null>(null);
